@@ -1,6 +1,7 @@
+
 public class SearchingAlgorithms {
 
-    // Class pembantu untuk menyimpan indeks ditemukan dan jumlah perbandingan
+    // Class pembantu untuk menyimpan indeks dan jumlah perbandingan
     public static class SearchResult {
         public int index;
         public long comparisons;
@@ -17,9 +18,9 @@ public class SearchingAlgorithms {
         int n = arr.length;
 
         // Inisialisasi bilangan Fibonacci
-        int fibMMm2 = 0; // (m-2)'th Fibonacci
-        int fibMMm1 = 1; // (m-1)'th Fibonacci
-        int fibM = fibMMm2 + fibMMm1; // m'th Fibonacci
+        int fibMMm2 = 0;
+        int fibMMm1 = 1;
+        int fibM = fibMMm2 + fibMMm1;
 
         while (fibM < n) {
             fibMMm2 = fibMMm1;
@@ -45,7 +46,7 @@ public class SearchingAlgorithms {
                     fibMMm1 = fibMMm1 - fibMMm2;
                     fibMMm2 = fibM - fibMMm1;
                 } else {
-                    return new SearchResult(i, comparisons); // Ditemukan
+                    return new SearchResult(i, comparisons);
                 }
             }
         }
@@ -58,7 +59,7 @@ public class SearchingAlgorithms {
             }
         }
 
-        return new SearchResult(-1, comparisons); // Tidak ditemukan
+        return new SearchResult(-1, comparisons);
     }
 
     // ===================== INTERPOLATION SEARCH =====================
@@ -67,25 +68,45 @@ public class SearchingAlgorithms {
         int low = 0;
         int high = arr.length - 1;
 
-        while (low <= high && target >= arr[low] && target <= arr[high]) {
-            // Pengaman agar tidak terjadi division by zero jika ada duplikasi nilai
+        while (low <= high) {
+
+            // Memeriksa target terhadap batas bawah
+            comparisons++;
+            if (target < arr[low]) {
+                break;
+            }
+
+            // Memeriksa target terhadap batas atas
+            comparisons++;
+            if (target > arr[high]) {
+                break;
+            }
+
+            // Pengaman jika semua elemen dalam rentang bernilai sama
             if (arr[high] == arr[low]) {
-                comparisons++;
                 if (arr[low] == target) {
+                    comparisons++;
                     return new SearchResult(low, comparisons);
                 } else {
+                    comparisons++;
                     return new SearchResult(-1, comparisons);
                 }
             }
 
-            // Menggunakan (long) pada pembilang untuk mencegah integer overflow
-            int pos = low + (int) (((long) (target - arr[low]) * (high - low)) / (arr[high] - arr[low]));
+            // Menghitung posisi perkiraan target
+            // Menggunakan long untuk mencegah integer overflow
+            int pos = low + (int) (
+                    ((long) target - arr[low]) * (high - low)
+                            / ((long) arr[high] - arr[low])
+            );
 
+            // Memeriksa apakah target ditemukan
             comparisons++;
             if (arr[pos] == target) {
-                return new SearchResult(pos, comparisons); // Ditemukan
+                return new SearchResult(pos, comparisons);
             }
 
+            // Menentukan arah pencarian
             comparisons++;
             if (arr[pos] < target) {
                 low = pos + 1;
@@ -94,6 +115,6 @@ public class SearchingAlgorithms {
             }
         }
 
-        return new SearchResult(-1, comparisons); // Tidak ditemukan
+        return new SearchResult(-1, comparisons);
     }
 }
